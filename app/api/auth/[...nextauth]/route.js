@@ -24,6 +24,7 @@ export const authOptions = {
         // Mengambil email & password dari input login
 
         const user = await getUserByEmail(email);
+        console.log("USER DARI DB:", user);
         // Mengambil data user dari database berdasarkan email
 
         if (!user) {
@@ -33,6 +34,9 @@ export const authOptions = {
         }
 
         const passwordValid = await bcrypt.compare(password, user.password);
+        console.log("INPUT PASSWORD:", password);
+        console.log("HASH DB:", user.password);
+        console.log("COMPARE:", passwordValid);
         // Membandingkan password input dengan password hash di database
 
         console.log("HASIL COMPARE:", passwordValid);
